@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Contact Manager — Staxa Demo</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "application" %>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="<%= root_path %>" class="logo">Contact Manager</a>
+        <span class="badge">Staxa Demo — Rails + PostgreSQL</span>
+      </nav>
+    </header>
+
+    <main>
+      <% if notice.present? %>
+        <div class="flash success"><%= notice %></div>
+      <% end %>
+      <% if alert.present? %>
+        <div class="flash error"><%= alert %></div>
+      <% end %>
+
+      <%= yield %>
+    </main>
+  </body>
+</html>

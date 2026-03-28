@@ -1,0 +1,11 @@
+#!/bin/bash
+set -e
+
+echo "Running database migrations..."
+bundle exec rails db:migrate
+
+echo "Seeding database..."
+bundle exec rails db:seed
+
+echo "Starting Puma on 0.0.0.0:3000..."
+exec bundle exec rails server -b 0.0.0.0 -p 3000

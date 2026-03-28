@@ -1,0 +1,37 @@
+<%= form_with(model: contact, class: "card") do |form| %>
+  <% if contact.errors.any? %>
+    <div class="flash error" style="margin-bottom: 1rem;">
+      <strong><%= pluralize(contact.errors.count, "error") %> prevented this contact from being saved:</strong>
+      <ul style="margin-top: 0.5rem; padding-left: 1.25rem;">
+        <% contact.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= form.label :name %>
+    <%= form.text_field :name, required: true, placeholder: "Full name" %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :email %>
+    <%= form.email_field :email, required: true, placeholder: "email@example.com" %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :phone %>
+    <%= form.text_field :phone, placeholder: "555-0100" %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :notes %>
+    <%= form.text_area :notes, placeholder: "Optional notes..." %>
+  </div>
+
+  <div class="form-actions">
+    <%= form.submit class: "btn btn-primary" %>
+    <%= link_to "Cancel", contacts_path, class: "btn btn-secondary" %>
+  </div>
+<% end %>

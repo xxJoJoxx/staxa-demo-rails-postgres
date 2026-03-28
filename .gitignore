@@ -1,0 +1,19 @@
+# Ruby / Bundler
+/vendor/bundle
+/.bundle
+
+# Rails
+/log/*
+/tmp/*
+/storage/*
+!/log/.keep
+!/tmp/.keep
+!/tmp/pids/.keep
+
+# Environment & secrets
+.env
+config/master.key
+config/credentials/*.key
+
+# OS
+.DS_Store

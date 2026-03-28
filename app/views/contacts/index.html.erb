@@ -1,0 +1,38 @@
+<div class="page-header">
+  <h1>Contacts</h1>
+  <%= link_to "Add Contact", new_contact_path, class: "btn btn-primary" %>
+</div>
+
+<% if @contacts.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @contacts.each do |contact| %>
+        <tr>
+          <td><%= contact.name %></td>
+          <td><%= contact.email %></td>
+          <td><%= contact.phone %></td>
+          <td>
+            <div class="actions">
+              <%= link_to "View", contact_path(contact), class: "btn btn-secondary btn-sm" %>
+              <%= link_to "Edit", edit_contact_path(contact), class: "btn btn-secondary btn-sm" %>
+              <%= button_to "Delete", contact_path(contact), method: :delete, class: "btn btn-danger btn-sm", data: { turbo_confirm: "Are you sure?" } %>
+            </div>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <div class="empty-state">
+    <p>No contacts yet.</p>
+    <p><%= link_to "Add your first contact", new_contact_path %></p>
+  </div>
+<% end %>
