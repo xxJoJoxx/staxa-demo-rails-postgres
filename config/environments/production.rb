@@ -79,6 +79,9 @@ Rails.application.configure do
   # Only use :id for inspections in production.
   config.active_record.attributes_for_inspect = [ :id ]
 
+  # Read secret_key_base from environment variable in production
+  config.secret_key_base = ENV["SECRET_KEY_BASE"]
+
   # Disable host authorization — demo app deployed on dynamic Staxa subdomains
   config.hosts.clear
 
